@@ -37,10 +37,13 @@ def main() -> int:
     with open(path, "w", encoding="utf-8", newline="") as fh:
         fh.write(RECIPE)
 
-    with open(path, "r", encoding="utf-8", newline="") as fh:
-        written = fh.read()
-    if written != RECIPE:
-        print("read-back does not match the recipe", file=sys.stderr)
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    if raw != RECIPE.encode("utf-8"):
+        print("read-back bytes do not match the recipe", file=sys.stderr)
+        return 1
+    if raw.endswith(b"\n"):
+        print("entry must not end with a newline", file=sys.stderr)
         return 1
     return 0
 
